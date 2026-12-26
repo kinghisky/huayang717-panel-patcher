@@ -1,0 +1,6 @@
+work/
+dist/*.apk
+dist/*.idsig
+*.log
+scripts/.gh_token
+__pycache__/

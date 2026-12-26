@@ -1,0 +1,54 @@
+{
+  "project": "huayang717-panel-patcher",
+  "desc": "华阳 7.1.7 官方包：开启车道显示 + 并入多屏控制面板（含三指手势入口）",
+  "base": {
+    "file": "hy717.apk",
+    "package": "com.autonavi.amapauto",
+    "version_name": "7.1.7.601234",
+    "version_code": 16011481,
+    "size": 236335490,
+    "md5": "649e576974faf716466fabec1f9811dd"
+  },
+  "paths": {
+    "work": "work",
+    "dist": "dist",
+    "unpack_dir": "work/base_unpacked",
+    "unsigned_apk": "work/hy717_panel_unsigned.apk",
+    "aligned_apk": "work/hy717_panel_aligned.apk",
+    "output_apk": "dist/huayang717_lane_panel_signed.apk"
+  },
+  "sign": {
+    "key": "keys/platform.pk8",
+    "cert": "keys/platform.x509.pem",
+    "v1": true,
+    "v2": true,
+    "v3": true,
+    "cert_sha256": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8"
+  },
+  "modules": {
+    "main_dex": "prebuilt/classes_main_patched.dex",
+    "panel_dex": "prebuilt/panel_classes2.dex",
+    "control_java": "sources/controlpage/java",
+    "lane_json": "assets/MultipleScreen_lane_on.json",
+    "so": [
+      "prebuilt/libAutoHelper.so",
+      "prebuilt/libc++_shared.so"
+    ]
+  },
+  "manifest": {
+    "activity": ["com.huayang.hudcontrol.HudControlActivity"],
+    "receiver": [
+      "com.huayang.hudcontrol.HudControlReceiver",
+      "com.huayang.hudcontrol.AmapFrameReceiver",
+      "com.huayang.hudcontrol.HudBootReceiver"
+    ],
+    "provider": ["com.huayang.hudcontrol.HudAutoStartProvider"],
+    "provider_authority": "com.autonavi.amapauto.hud.autostart",
+    "service": ["autohelper.floatmap.FloatMapControlService"],
+    "permissions": [
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.RECORD_AUDIO",
+      "android.car.permission.CAR_VENDOR_EXTENSION"
+    ]
+  }
+}
